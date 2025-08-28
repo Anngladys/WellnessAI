@@ -8,7 +8,8 @@ import { Menu, BookOpen, BarChart3, Building, Heart, Settings, Lightbulb, User, 
 import { LanguageSelector } from '@/components/ui/language-selector';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
-import { t, type Language } from '@/lib/i18n';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { t } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 interface NavItem {
@@ -29,7 +30,7 @@ const navItems: NavItem[] = [
 export function ResponsiveNavigation() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
-  const [language, setLanguage] = useState<Language>('en');
+  const { language, setLanguage } = useLanguage();
   const { user } = useAuth();
   const { toast } = useToast();
   

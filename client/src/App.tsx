@@ -5,7 +5,9 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { useAuth } from "@/hooks/useAuth";
 import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
+import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ResponsiveNavigation } from "@/components/ResponsiveNavigation";
+import { PWAInstallPrompt } from "@/components/PWAInstallPrompt";
 import Landing from "@/pages/landing";
 import DemoLogin from "@/pages/demo-login";
 import Dashboard from "@/pages/dashboard";
@@ -84,12 +86,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <AccessibilityProvider>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </AccessibilityProvider>
+      <LanguageProvider>
+        <AccessibilityProvider>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+            <PWAInstallPrompt />
+          </TooltipProvider>
+        </AccessibilityProvider>
+      </LanguageProvider>
     </QueryClientProvider>
   );
 }
