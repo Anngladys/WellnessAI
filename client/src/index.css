@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(240 10% 3.9%);
+  --card: hsl(0 0% 100%);
+  --card-foreground: hsl(240 10% 3.9%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(240 10% 3.9%);
+  --primary: hsl(158 64% 28%);
+  --primary-foreground: hsl(0 0% 98%);
+  --secondary: hsl(20 90% 48%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(240 4.8% 95.9%);
+  --muted-foreground: hsl(240 3.8% 46.1%);
+  --accent: hsl(84 81% 44%);
+  --accent-foreground: hsl(240 5.9% 10%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 98%);
+  --border: hsl(240 5.9% 90%);
+  --input: hsl(240 5.9% 90%);
+  --ring: hsl(158 64% 28%);
+  --chart-1: hsl(158 64% 28%);
+  --chart-2: hsl(159 100% 36%);
+  --chart-3: hsl(42 92% 56%);
+  --chart-4: hsl(147 78% 42%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar-background: hsl(180 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(158 64% 28%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(158 64% 28%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-ring: hsl(158 64% 28%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 8px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 1px 2px -1px hsl(158 64% 28% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 1px 2px -1px hsl(158 64% 28% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 2px 4px -1px hsl(158 64% 28% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 4px 6px -1px hsl(158 64% 28% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 8px 10px -1px hsl(158 64% 28% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(158 64% 28%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(20 90% 48%);
+  --secondary-foreground: hsl(0 0% 98%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(84 81% 44%);
+  --accent-foreground: hsl(240 5.9% 10%);
+  --destructive: hsl(0 84.2% 60.2%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(158 64% 28%);
+  --chart-1: hsl(158 64% 28%);
+  --chart-2: hsl(159 100% 36%);
+  --chart-3: hsl(42 92% 56%);
+  --chart-4: hsl(147 78% 42%);
+  --chart-5: hsl(341 75% 51%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(158 64% 28%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-accent-foreground: hsl(158 64% 28%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(158 64% 28%);
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 8px;
+  --shadow-2xs: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 1px 2px -1px hsl(158 64% 28% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 1px 2px -1px hsl(158 64% 28% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 2px 4px -1px hsl(158 64% 28% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 4px 6px -1px hsl(158 64% 28% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(158 64% 28% / 0.00), 0px 8px 10px -1px hsl(158 64% 28% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(158 64% 28% / 0.00);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Custom styles matching the design */
+.gradient-bg {
+  background: linear-gradient(135deg, hsl(158 64% 28%) 0%, hsl(84 81% 44%) 100%);
+}
+
+.dashboard-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+}
+
+.help-now-btn {
+  background: linear-gradient(135deg, hsl(0 84.2% 60.2%) 0%, hsl(0 70% 50%) 100%);
+  box-shadow: 0 4px 14px 0 rgb(220 38 38 / 0.25);
+  transition: all 0.2s ease;
+}
+
+.help-now-btn:hover {
+  box-shadow: 0 6px 20px 0 rgb(220 38 38 / 0.35);
+  transform: translateY(-1px);
+}
+
+/* Font Awesome icons fallback */
+.fas, .fab {
+  font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands', sans-serif;
+  font-weight: 900;
+}
+
+.fa-journal-whills::before { content: "📖"; }
+.fa-heart::before { content: "❤️"; }
+.fa-life-ring::before { content: "🛟"; }
+.fa-trophy::before { content: "🏆"; }
+.fa-lightbulb::before { content: "💡"; }
+.fa-sparkles::before { content: "✨"; }
+.fa-save::before { content: "💾"; }
+.fa-robot::before { content: "🤖"; }
+.fa-phone::before { content: "📞"; }
+.fa-comments::before { content: "💬"; }
+.fa-map-marker-alt::before { content: "📍"; }
+.fa-building::before { content: "🏢"; }
+.fa-edit::before { content: "✏️"; }
+.fa-pen-fancy::before { content: "✒️"; }
+.fa-book-open::before { content: "📖"; }
+.fa-users::before { content: "👥"; }
+.fa-chart-line::before { content: "📈"; }
+.fa-university::before { content: "🏛️"; }
+.fa-mobile-alt::before { content: "📱"; }
+.fa-credit-card::before { content: "💳"; }
+.fa-crown::before { content: "👑"; }
+.fa-check::before { content: "✓"; }
+.fa-times::before { content: "✗"; }
