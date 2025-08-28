@@ -22,7 +22,7 @@ const navItems: NavItem[] = [
   { href: '/journal', label: 'Journal', icon: <BookOpen className="h-4 w-4" /> },
   { href: '/insights', label: 'Insights', icon: <Lightbulb className="h-4 w-4" /> },
   { href: '/corporate', label: 'Corporate', icon: <Building className="h-4 w-4" /> },
-  { href: '/help', label: 'Help Me Now', icon: <Heart className="h-4 w-4" /> },
+  { href: '/help', label: 'Help Me Now', icon: <Heart className="h-4 w-4" style={{color: '#f97316'}} /> },
   { href: '/settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
 ];
 
@@ -85,21 +85,6 @@ export function ResponsiveNavigation() {
         <div className="flex items-center space-x-4">
           <LanguageSelector value={language} onValueChange={(value) => setLanguage(value as Language)} />
           
-          <Button 
-            onClick={() => {
-              toast({
-                title: "Emergency Support",
-                description: "🆘 Connecting you to immediate wellness support resources...",
-              });
-            }}
-            className="bg-orange-500 hover:bg-orange-600 text-white font-medium hidden sm:flex"
-            size="sm"
-            data-testid="button-help-me-now-main"
-          >
-            <Heart className="mr-2 h-4 w-4" />
-            Help Me Now
-          </Button>
-          
           <AccessibilityToggle />
           
           {/* Profile Dropdown */}
@@ -158,20 +143,6 @@ export function ResponsiveNavigation() {
                   <span className="font-bold text-lg">WellnessAI</span>
                 </div>
                 <NavLinks mobile />
-                <Button 
-                  onClick={() => {
-                    setIsOpen(false);
-                    toast({
-                      title: "Emergency Support",
-                      description: "🆘 Connecting you to immediate wellness support resources...",
-                    });
-                  }}
-                  className="bg-orange-500 hover:bg-orange-600 text-white font-medium w-full"
-                  data-testid="button-help-me-now-mobile"
-                >
-                  <Heart className="mr-2 h-4 w-4" />
-                  Help Me Now
-                </Button>
               </div>
             </SheetContent>
           </Sheet>

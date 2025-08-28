@@ -179,60 +179,6 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="bg-card border-b border-border sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex items-center">
-              <div className="flex-shrink-0 flex items-center">
-                <BookOpen className="text-primary text-2xl mr-3" />
-                <h1 className="text-xl font-bold text-foreground">WellnessAI</h1>
-              </div>
-              <div className="hidden md:ml-8 md:flex md:space-x-4">
-                <Button variant="ghost" className="text-primary font-medium bg-primary/10" data-testid="nav-dashboard">
-                  {t('dashboard', language)}
-                </Button>
-                <Button variant="ghost" data-testid="nav-journal">{t('journal', language)}</Button>
-                <Button variant="ghost" data-testid="nav-insights">{t('insights', language)}</Button>
-                {(user as User)?.role === 'hr_manager' && (
-                  <Button variant="ghost" data-testid="nav-corporate">{t('corporate', language)}</Button>
-                )}
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-4">
-              <LanguageSelector value={language} onValueChange={(value) => setLanguage(value as Language)} />
-              
-              <Button 
-                onClick={() => setShowHelpModal(true)}
-                className="help-now-btn text-white font-medium"
-                data-testid="button-help-me-now"
-              >
-                <div className="fas fa-life-ring mr-2"></div>
-                {t('helpMeNow', language)}
-              </Button>
-              
-              <div className="flex items-center space-x-2">
-                <div className="h-8 w-8 rounded-full bg-primary/10 flex items-center justify-center">
-                  <span className="text-primary font-semibold text-sm">
-                    {userName[0]?.toUpperCase()}
-                  </span>
-                </div>
-                <span className="text-sm font-medium">{userName}</span>
-              </div>
-              
-              <Button 
-                variant="outline" 
-                onClick={() => window.location.href = '/api/logout'}
-                data-testid="button-logout"
-              >
-                Logout
-              </Button>
-            </div>
-          </div>
-        </div>
-      </nav>
-
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Welcome Section */}
         <div className="mb-8">
