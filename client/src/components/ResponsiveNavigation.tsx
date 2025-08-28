@@ -9,7 +9,7 @@ import { LanguageSelector } from '@/components/ui/language-selector';
 import { useToast } from '@/hooks/use-toast';
 import { useAuth } from '@/hooks/useAuth';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { t } from '@/lib/i18n';
+import { t, type Language } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 
 interface NavItem {
@@ -18,13 +18,13 @@ interface NavItem {
   icon: React.ReactNode;
 }
 
-const navItems: NavItem[] = [
-  { href: '/', label: 'Dashboard', icon: <BarChart3 className="h-4 w-4" /> },
-  { href: '/journal', label: 'Journal', icon: <BookOpen className="h-4 w-4" /> },
-  { href: '/insights', label: 'Insights', icon: <Lightbulb className="h-4 w-4" /> },
-  { href: '/corporate', label: 'Corporate', icon: <Building className="h-4 w-4" /> },
-  { href: '/help', label: 'Help Me Now', icon: <Heart className="h-4 w-4" style={{color: '#f97316'}} /> },
-  { href: '/settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
+const getNavItems = (language: any): NavItem[] => [
+  { href: '/', label: t('dashboard', language), icon: <BarChart3 className="h-4 w-4" /> },
+  { href: '/journal', label: t('journal', language), icon: <BookOpen className="h-4 w-4" /> },
+  { href: '/insights', label: t('insights', language), icon: <Lightbulb className="h-4 w-4" /> },
+  { href: '/corporate', label: t('corporate', language), icon: <Building className="h-4 w-4" /> },
+  { href: '/help', label: t('helpMeNow', language), icon: <Heart className="h-4 w-4" style={{color: '#f97316'}} /> },
+  { href: '/settings', label: t('settings', language), icon: <Settings className="h-4 w-4" /> },
 ];
 
 export function ResponsiveNavigation() {
@@ -34,9 +34,10 @@ export function ResponsiveNavigation() {
   const { user } = useAuth();
   const { toast } = useToast();
   
-  const userName = user?.firstName || user?.email?.split('@')[0] || 'Friend';
+  const userName = user?.firstName || user?.email?.split('@')[0] || t('friend', language);
   
-  // Filter nav items based on user role
+  // Get nav items with current language and filter based on user role
+  const navItems = getNavItems(language);
   const filteredNavItems = navItems.filter(item => {
     if (item.href === '/corporate') {
       return user?.role === 'hr_manager';
@@ -112,14 +113,16 @@ export function ResponsiveNavigation() {
                 </div>
               </div>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => window.location.href = '/settings'}>
-                <User className="mr-2 h-4 w-4" />
-                Profile Settings
-              </DropdownMenuItem>
+              <Link href="/profile">
+                <DropdownMenuItem>
+                  <User className="mr-2 h-4 w-4" />
+                  {t('profile', language)}
+                </DropdownMenuItem>
+              </Link>
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => window.location.href = '/api/logout'}>
                 <LogOut className="mr-2 h-4 w-4" />
-                Logout
+                {t('logout', language)}
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>

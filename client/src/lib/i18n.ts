@@ -6,6 +6,11 @@ export const translations = {
     insights: "Insights",
     corporate: "Corporate",
     helpMeNow: "Help Me Now",
+    settings: "Settings",
+    profile: "Profile",
+    logout: "Logout",
+    friend: "Friend",
+    backButton: "Back",
     
     // Welcome
     welcome: "Welcome",
@@ -83,6 +88,11 @@ export const translations = {
     insights: "Maarifa",
     corporate: "Kampuni",
     helpMeNow: "Nisaidie Sasa",
+    settings: "Mipangilio",
+    profile: "Wasifu",
+    logout: "Ondoka",
+    friend: "Rafiki",
+    backButton: "Rudi",
     
     // Welcome
     welcome: "Karibu",
@@ -142,6 +152,11 @@ export const translations = {
     insights: "Aperçus",
     corporate: "Entreprise",
     helpMeNow: "Aidez-moi maintenant",
+    settings: "Paramètres",
+    profile: "Profil",
+    logout: "Déconnexion",
+    friend: "Ami",
+    backButton: "Retour",
     
     // Welcome
     welcome: "Bienvenue",

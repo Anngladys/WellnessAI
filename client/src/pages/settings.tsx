@@ -2,13 +2,17 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { AccessibilityControls } from '@/components/AccessibilityControls';
+import { BackButton } from '@/components/BackButton';
 import { Badge } from '@/components/ui/badge';
 import { Settings, User, Bell, Shield, HelpCircle } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { t } from '@/lib/i18n';
 import { type User as UserType } from '@shared/schema';
 
 export default function SettingsPage() {
   const { user } = useAuth();
+  const { language } = useLanguage();
 
   const handleLogout = () => {
     window.location.href = '/api/logout';
@@ -21,8 +25,13 @@ export default function SettingsPage() {
 
   return (
     <div className="container mx-auto py-6 px-4 max-w-6xl">
+      <BackButton />
       <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2" data-testid="text-page-title">Settings & Accessibility</h1>
+        <h1 className="text-3xl font-bold mb-2" data-testid="text-page-title">
+          {language === 'sw' ? 'Mipangilio na Ufikiaji' : 
+           language === 'fr' ? 'Paramètres et Accessibilité' : 
+           'Settings & Accessibility'}
+        </h1>
         <p className="text-muted-foreground">
           Customize your WellnessAI experience and manage your account preferences.
         </p>
