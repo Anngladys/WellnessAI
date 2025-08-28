@@ -7,14 +7,15 @@ import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useEffect } from "react";
 import { LanguageSelector } from "@/components/ui/language-selector";
-import { t, type Language } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import type { User } from "@shared/schema";
 import { isUnauthorizedError } from "@/lib/authUtils";
 
 export default function Insights() {
   const { user, isLoading: authLoading } = useAuth();
   const { toast } = useToast();
-  const [language, setLanguage] = useState<Language>('en');
+  const { language, setLanguage } = useLanguage();
 
   // Redirect to login if not authenticated
   useEffect(() => {

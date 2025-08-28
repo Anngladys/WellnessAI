@@ -13,7 +13,8 @@ import { MoodSelector } from "@/components/ui/mood-selector";
 import { HelpModal } from "@/components/ui/help-modal";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import { t, type Language } from "@/lib/i18n";
+import { t } from "@/lib/i18n";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import type { JournalEntry, MoodTracking, User } from "@shared/schema";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
@@ -23,7 +24,7 @@ export default function Dashboard() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
   
-  const [language, setLanguage] = useState<Language>('en');
+  const { language } = useLanguage();
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [journalContent, setJournalContent] = useState("");
   const [selectedMood, setSelectedMood] = useState<string>("");
