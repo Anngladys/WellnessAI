@@ -7,6 +7,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { AccessibilityProvider } from "@/contexts/AccessibilityContext";
 import { ResponsiveNavigation } from "@/components/ResponsiveNavigation";
 import Landing from "@/pages/landing";
+import DemoLogin from "@/pages/demo-login";
 import Dashboard from "@/pages/dashboard";
 import Journal from "@/pages/journal";
 import CorporateDashboard from "@/pages/corporate-dashboard";
@@ -17,24 +18,57 @@ import NotFound from "@/pages/not-found";
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
 
-  if (isLoading || !isAuthenticated) {
-    return <Landing />;
-  }
-
   return (
-    <div className="min-h-screen bg-background">
-      <ResponsiveNavigation />
-      <main>
-        <Switch>
-          <Route path="/" component={Dashboard} />
-          <Route path="/journal" component={Journal} />
-          <Route path="/corporate" component={CorporateDashboard} />
-          <Route path="/help" component={HelpMeNow} />
-          <Route path="/settings" component={SettingsPage} />
-          <Route component={NotFound} />
-        </Switch>
-      </main>
-    </div>
+    <Switch>
+      <Route path="/demo-login" component={DemoLogin} />
+      {isLoading || !isAuthenticated ? (
+        <Route path="/" component={Landing} />
+      ) : (
+        <>
+          <Route path="/">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <Dashboard />
+              </main>
+            </div>
+          </Route>
+          <Route path="/journal">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <Journal />
+              </main>
+            </div>
+          </Route>
+          <Route path="/corporate">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <CorporateDashboard />
+              </main>
+            </div>
+          </Route>
+          <Route path="/help">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <HelpMeNow />
+              </main>
+            </div>
+          </Route>
+          <Route path="/settings">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <SettingsPage />
+              </main>
+            </div>
+          </Route>
+        </>
+      )}
+      <Route component={NotFound} />
+    </Switch>
   );
 }
 
