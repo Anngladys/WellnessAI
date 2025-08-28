@@ -46,7 +46,7 @@ export default function Landing() {
             <Button 
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-white hover:text-primary border-2"
+              className="border-white bg-white/10 text-white hover:bg-white hover:text-primary border-2 backdrop-blur-sm"
               onClick={() => {
                 document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
               }}
