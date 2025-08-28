@@ -29,7 +29,8 @@ const demoUsers: DemoUser[] = [
     name: 'James Ochieng',
     email: 'james@corp.demo',
     role: 'hr_manager',
-    description: 'HR Manager at tech company in Lagos, manages corporate wellness dashboard'
+    description: 'HR Manager at tech company in Lagos, manages corporate wellness dashboard',
+    organizationId: 'org-demo-1'
   },
   {
     id: 'ngozi-demo',

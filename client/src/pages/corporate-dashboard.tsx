@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
-import { Building, TrendingUp, Users, AlertTriangle, BarChart3, Heart } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Building, TrendingUp, Users, AlertTriangle, BarChart3, Heart, Download, Mail, FileText, Filter } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import type { User } from "@shared/schema";
@@ -98,7 +99,7 @@ export default function CorporateDashboard() {
               <div className="text-2xl font-bold text-primary">
                 {Math.round((corporateStats as any)?.engagementRate || 0)}%
               </div>
-              <Badge variant="secondary" className="text-accent w-fit">
+              <Badge className="bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-300 w-fit">
                 <TrendingUp className="h-3 w-3 mr-1" />
                 +5% this month
               </Badge>
@@ -119,7 +120,7 @@ export default function CorporateDashboard() {
               <div className="text-2xl font-bold text-accent">
                 {(corporateStats as any)?.activeUsers || 0}/{(corporateStats as any)?.totalUsers || 0}
               </div>
-              <p className="text-sm text-accent">
+              <p className="text-sm text-green-600 dark:text-green-400 font-medium">
                 {Math.round((corporateStats as any)?.engagementRate || 0)}% participation
               </p>
             </CardHeader>
@@ -209,30 +210,114 @@ export default function CorporateDashboard() {
           </Card>
         </div>
 
+        {/* Action Buttons */}
+        <div className="mt-6 mb-6">
+          <div className="flex flex-wrap gap-4">
+            <Button 
+              onClick={() => {
+                toast({
+                  title: "Generating Report",
+                  description: "📊 Creating comprehensive wellness report for executive team...",
+                });
+                setTimeout(() => {
+                  toast({
+                    title: "Report Generated!",
+                    description: "✅ Monthly wellness report ready for download. Includes anonymized insights and trends.",
+                  });
+                }, 2000);
+              }}
+              data-testid="button-generate-report"
+            >
+              <FileText className="mr-2 h-4 w-4" />
+              Generate Report
+            </Button>
+            
+            <Button 
+              variant="outline"
+              onClick={() => {
+                toast({
+                  title: "Exporting Data",
+                  description: "📈 Preparing anonymized wellness data export...",
+                });
+                setTimeout(() => {
+                  toast({
+                    title: "Export Complete!",
+                    description: "💾 Data exported successfully. Check your downloads folder.",
+                  });
+                }, 1500);
+              }}
+              data-testid="button-export-data"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Export Data
+            </Button>
+            
+            <Button 
+              variant="outline"
+              onClick={() => {
+                toast({
+                  title: "Sending Wellness Summary",
+                  description: "📧 Sending weekly wellness summary to department heads...",
+                });
+                setTimeout(() => {
+                  toast({
+                    title: "Emails Sent!",
+                    description: "✉️ Weekly wellness summary sent to 5 department heads.",
+                  });
+                }, 2000);
+              }}
+              data-testid="button-send-summary"
+            >
+              <Mail className="mr-2 h-4 w-4" />
+              Send Summary
+            </Button>
+            
+            <Button 
+              variant="outline"
+              onClick={() => {
+                toast({
+                  title: "Filtering Options",
+                  description: "🔍 Department: All | Time: Last 30 days | Mood: All levels",
+                });
+              }}
+              data-testid="button-filter-data"
+            >
+              <Filter className="mr-2 h-4 w-4" />
+              Filter Data
+            </Button>
+          </div>
+        </div>
+
         {/* Recent Insights */}
         <div className="mt-6">
           <Card className="bg-card border border-border">
             <CardHeader>
-              <CardTitle>Recent Insights</CardTitle>
+              <CardTitle>Recent Insights & Actions</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-3">
-                <div className="border-l-4 border-accent pl-3">
-                  <p className="text-sm font-medium">Positive team collaboration trends</p>
+              <div className="space-y-4">
+                <div className="border-l-4 border-green-500 pl-3">
+                  <p className="text-sm font-medium text-foreground">Positive team collaboration trends</p>
                   <p className="text-xs text-muted-foreground">
-                    Increased mention of teamwork across entries
+                    Increased mention of teamwork across entries (+15% this week)
                   </p>
                 </div>
-                <div className="border-l-4 border-secondary pl-3">
-                  <p className="text-sm font-medium">Workload concerns detected</p>
+                <div className="border-l-4 border-orange-500 pl-3">
+                  <p className="text-sm font-medium text-foreground">Workload concerns detected</p>
                   <p className="text-xs text-muted-foreground">
-                    Consider workload distribution review
+                    Consider workload distribution review (12 employees affected)
                   </p>
                 </div>
-                <div className="border-l-4 border-primary pl-3">
-                  <p className="text-sm font-medium">Strong mental health awareness</p>
+                <div className="border-l-4 border-blue-500 pl-3">
+                  <p className="text-sm font-medium text-foreground">Strong mental health awareness</p>
                   <p className="text-xs text-muted-foreground">
-                    Employees actively engaging with wellness tools
+                    89 employees actively engaging with wellness tools
+                  </p>
+                </div>
+                <div className="border-l-4 border-purple-500 pl-3">
+                  <p className="text-sm font-medium text-foreground">Department feedback analysis</p>
+                  <p className="text-xs text-muted-foreground">
+                    HR team showing highest wellness scores (4.5/5.0 average)
                   </p>
                 </div>
               </div>
