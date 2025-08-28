@@ -1,0 +1,161 @@
+Product Requirements Document (PRD)
+Project Name: Guided E-Journal & Wellness AI Platform (Simulation)
+ Hackathon Objective: Deliver a high-impact, professional simulation that demonstrates technical innovation, social impact, and business viability.
+
+1. Problem Statement
+Students, professionals, and employees across Africa face increasing stress, burnout, and lack of guided reflection tools. Current journaling and wellness apps often feel foreign, too playful, or too clinical. None integrate cultural context, multilingual accessibility, and corporate wellness at scale.
+There is also rising concern about credibility and safety of AI wellness tools. Users need platforms that are not only private but ethically designed, medically respectful, and credibility-first — vetted by professionals and able to escalate to real help when necessary.
+
+2. Target Personas
+Faith (Student, 21): Wants safe journaling with Swahili/English prompts; needs affordable access.
+
+
+James (Young Professional, 29): Overwhelmed at work, wants quick AI summaries of journaling trends and credible next steps.
+
+
+HR Manager (Corporate, 40): Needs aggregated insights on employee wellbeing, while ensuring privacy and compliance.
+
+
+Ngozi (Counselor, 35): Seeks trustworthy digital tools to support her practice and reach more clients.
+
+
+
+3. Solution Overview
+A secure, multilingual guided journaling and wellness simulation platform that combines reflective prompts, AI-driven insights, and credible escalation paths, designed for both personal use and scalable corporate wellness.
+Core Features for Hackathon Simulation
+Guided Journaling Prompts
+
+
+In English, Swahili, French.
+
+
+Blends personal reflection with professional wellness prompts.
+
+
+AI-Written Summaries (Friendly + Medical Tone)
+
+
+Summaries are supportive, not diagnostic.
+
+
+If concerning trends appear, the simulation includes a “Help Me Now” escalation button (simulated) to connect to professional/counselor networks.
+
+
+Data Visualization
+
+
+Personal dashboards: mood and progress charts.
+
+
+Corporate dashboards: aggregated, anonymized trends by department or demographic.
+
+
+Privacy by Design
+
+
+Simulated local hosting to comply with data laws.
+
+
+User data is private, encrypted, and exportable.
+
+
+Payments Simulation
+
+
+Integration with IntaSend (Kenya), M-Pesa, and global payments.
+
+
+Simulated freemium + subscription flow.
+
+
+
+4. Hackathon “Wow Factors”
+AI vibe coding: summaries, insights, and trend detection.
+
+
+Escalation Path: unique “Help Me Now” button linking users to real counselors or hotlines (future, simulated for hackathon).
+
+
+Corporate Dashboard Simulation: anonymized wellness insights for HR teams.
+
+
+Multilingual + culturally authentic prompts and tone.
+
+
+White-label ready: simulated rebrand for universities, corporates, and NGOs.
+
+
+
+5. Differentiators
+Credibility-First AI: vetted by mental health experts, supportive not diagnostic.
+
+
+Ethical Guardrails: escalation for high-risk cases, data never shared without consent.
+
+
+Pan-African Context: built for African languages, payment systems, and mental health realities.
+
+
+Dual Tone Reports: friendly for individuals, professional for clinical/HR contexts.
+
+
+
+6. Monetization Strategy (Simulation + Future)
+Freemium: free journaling, pay for AI summaries and advanced analytics.
+
+
+Individual Subscriptions: $5/month for personal dashboards and insights.
+
+
+Corporate Pricing Model: $500/month for up to 50 employees (scalable B2B).
+
+
+Data Licensing (Future): aggregated, anonymized insights for NGOs, governments, and CSR reports (e.g., regional stress triggers, demographic burnout trends).
+
+
+
+7. Future Roadmap
+Phase 1 (Hackathon): Simulated journaling, AI summaries, dashboards, payment flows.
+
+
+Phase 2 (MVP): Live counselor directory, verified professionals, real escalation.
+
+
+Phase 3 (Scaling): Pan-African expansion with local partners (psychologists, helplines, linguists).
+
+
+Phase 4 (Global): Expand to international markets with country-specific partnerships and compliance.
+
+
+
+8. Success Criteria (Hackathon Simulation)
+Smooth guided journaling in 3 languages.
+
+
+AI summaries that feel personal yet credible.
+
+
+Working simulation of dashboards (personal + corporate).
+
+
+Simulated payments flow.
+
+
+Judges see technical innovation, social impact, and business viability clearly.
+
+
+
+✅ With these tweaks, you now show:
+Credibility-first positioning (vetted AI + escalation).
+
+
+Ethical foresight (supportive not diagnostic, data privacy).
+
+
+Scalable monetization (corporate + data licensing).
+
+
+Future expansion (pan-African/global with cultural authenticity).
+
+
+
