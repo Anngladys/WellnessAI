@@ -14,7 +14,7 @@ export default function Landing() {
               <h1 className="text-xl font-bold text-foreground">WellnessAI</h1>
             </div>
             <Button 
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/demo-login'}
               className="bg-primary hover:bg-primary/90 text-primary-foreground"
               data-testid="button-login"
             >
@@ -37,7 +37,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg"
-              onClick={() => window.location.href = '/api/login'}
+              onClick={() => window.location.href = '/demo-login'}
               className="bg-white text-primary hover:bg-white/90"
               data-testid="button-start-journey"
             >
@@ -46,7 +46,10 @@ export default function Landing() {
             <Button 
               size="lg"
               variant="outline"
-              className="border-white text-white hover:bg-white/10"
+              className="border-white text-white hover:bg-white hover:text-primary border-2"
+              onClick={() => {
+                document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' });
+              }}
               data-testid="button-learn-more"
             >
               Learn More
@@ -56,7 +59,7 @@ export default function Landing() {
       </section>
 
       {/* Features */}
-      <section className="py-20 bg-muted/30">
+      <section id="features" className="py-20 bg-muted/30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h3 className="text-3xl font-bold text-foreground mb-4">
@@ -211,7 +214,7 @@ export default function Landing() {
           </p>
           <Button 
             size="lg"
-            onClick={() => window.location.href = '/api/login'}
+            onClick={() => window.location.href = '/demo-login'}
             className="bg-white text-primary hover:bg-white/90"
             data-testid="button-join-now"
           >

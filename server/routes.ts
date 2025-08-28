@@ -14,6 +14,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
 
+  // Demo login route
+  app.post('/api/demo-login', async (req, res) => {
+    try {
+      const { userId, email, name, role } = req.body;
+      
+      // Create demo user session
+      const demoUser = {
+        claims: {
+          sub: userId,
+          email: email,
+          first_name: name.split(' ')[0],
+          last_name: name.split(' ')[1] || '',
+          profile_image_url: null
+        },
+        access_token: 'demo-token-' + userId,
+        refresh_token: 'demo-refresh-' + userId,
+        expires_at: Math.floor(Date.now() / 1000) + 86400, // 24 hours
+        isDemo: true
+      };
+
+      // Store demo user in database if needed
+      await storage.upsertUser({
+        id: userId,
+        email: email,
+        firstName: name.split(' ')[0],
+        lastName: name.split(' ')[1] || '',
+        profileImageUrl: null,
+        role: role
+      });
+
+      req.login(demoUser, (err: any) => {
+        if (err) return res.status(500).json({ message: "Demo login failed" });
+        res.json({ message: "Demo login successful", user: demoUser.claims });
+      });
+    } catch (error) {
+      console.error("Demo login error:", error);
+      res.status(500).json({ message: "Demo login failed" });
+    }
+  });
+
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
     try {

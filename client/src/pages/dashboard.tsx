@@ -294,7 +294,7 @@ export default function Dashboard() {
                 <div className="bg-muted/50 rounded-lg p-4 mb-6">
                   <div className="flex justify-between items-center mb-4">
                     <span className="text-sm font-medium text-muted-foreground">Last 7 Days</span>
-                    <Badge variant="secondary" className="text-accent">
+                    <Badge className="bg-green-100 text-green-800 hover:bg-green-200 dark:bg-green-900 dark:text-green-300">
                       <TrendingUp className="h-3 w-3 mr-1" />
                       Improving
                     </Badge>
