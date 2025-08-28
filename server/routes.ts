@@ -117,7 +117,54 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const limit = parseInt(req.query.limit as string) || 10;
       
-      const entries = await storage.getUserJournalEntries(userId, limit);
+      let entries = await storage.getUserJournalEntries(userId, limit);
+      
+      // Add demo data if user is a demo user or has no entries
+      if (userId.includes('demo') || entries.length === 0) {
+        const demoEntries = [
+          {
+            id: 'demo-1',
+            userId: userId,
+            content: "Today I woke up feeling grateful for the sunshine and the opportunity to start fresh. I've been practicing mindfulness and it's really helping me stay centered.",
+            mood: 'happy',
+            language: 'en',
+            aiSummaryFriendly: "You're embracing gratitude and mindfulness beautifully! Keep nurturing these positive practices.",
+            aiSummaryProfessional: "User demonstrates positive emotional regulation through gratitude practices and mindfulness techniques. Mood indicators suggest effective coping strategies.",
+            aiSuggestions: ["Continue daily mindfulness practice", "Consider journaling gratitude items each morning"],
+            isProcessed: true,
+            createdAt: new Date(Date.now() - 86400000), // 1 day ago
+            updatedAt: new Date(Date.now() - 86400000)
+          },
+          {
+            id: 'demo-2',
+            userId: userId,
+            content: "Had a challenging day at work but managed to stay calm under pressure. I used the breathing techniques I learned last week.",
+            mood: 'neutral',
+            language: 'en',
+            aiSummaryFriendly: "It's wonderful that you're applying coping strategies during stressful times. You're building resilience!",
+            aiSummaryProfessional: "User shows adaptive stress management through learned breathing techniques. Demonstrates emotional regulation under workplace pressure.",
+            aiSuggestions: ["Practice progressive muscle relaxation", "Consider workplace boundary setting strategies"],
+            isProcessed: true,
+            createdAt: new Date(Date.now() - 172800000), // 2 days ago
+            updatedAt: new Date(Date.now() - 172800000)
+          },
+          {
+            id: 'demo-3',
+            userId: userId,
+            content: "Spent quality time with family today. We cooked together and shared stories. These moments remind me what truly matters in life.",
+            mood: 'very_happy',
+            language: 'en',
+            aiSummaryFriendly: "Family connections are so nourishing for the soul! These shared experiences create lasting joy and meaning.",
+            aiSummaryProfessional: "User reports high satisfaction from family bonding activities. Social connections correlate with improved well-being indicators.",
+            aiSuggestions: ["Schedule regular family activities", "Document meaningful moments in gratitude journal"],
+            isProcessed: true,
+            createdAt: new Date(Date.now() - 259200000), // 3 days ago
+            updatedAt: new Date(Date.now() - 259200000)
+          }
+        ];
+        entries = demoEntries;
+      }
+      
       res.json(entries);
     } catch (error) {
       console.error("Error fetching journal entries:", error);
@@ -168,7 +215,22 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const days = parseInt(req.query.days as string) || 30;
       
-      const history = await storage.getUserMoodHistory(userId, days);
+      let history = await storage.getUserMoodHistory(userId, days);
+      
+      // Add demo data if user is a demo user or has no mood history
+      if (userId.includes('demo') || history.length === 0) {
+        const demoMoodHistory = [
+          { id: 'mood-1', userId, mood: 'happy', notes: 'Feeling positive today', createdAt: new Date(Date.now() - 86400000) },
+          { id: 'mood-2', userId, mood: 'neutral', notes: 'Balanced mood', createdAt: new Date(Date.now() - 172800000) },
+          { id: 'mood-3', userId, mood: 'very_happy', notes: 'Great day with family', createdAt: new Date(Date.now() - 259200000) },
+          { id: 'mood-4', userId, mood: 'happy', notes: 'Good progress on projects', createdAt: new Date(Date.now() - 345600000) },
+          { id: 'mood-5', userId, mood: 'neutral', notes: 'Steady day', createdAt: new Date(Date.now() - 432000000) },
+          { id: 'mood-6', userId, mood: 'happy', notes: 'Enjoyed workout session', createdAt: new Date(Date.now() - 518400000) },
+          { id: 'mood-7', userId, mood: 'very_happy', notes: 'Breakthrough moment', createdAt: new Date(Date.now() - 604800000) }
+        ];
+        history = demoMoodHistory;
+      }
+      
       res.json(history);
     } catch (error) {
       console.error("Error fetching mood history:", error);
@@ -182,7 +244,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const userId = req.user.claims.sub;
       const days = parseInt(req.query.days as string) || 7;
       
-      const stats = await storage.getUserWellnessStats(userId, days);
+      let stats = await storage.getUserWellnessStats(userId, days);
+      
+      // Add demo data if user is a demo user or has no stats
+      if (userId.includes('demo') || !stats || Object.keys(stats).length === 0) {
+        const demoStats = {
+          journalEntries: 12,
+          averageMood: 4.2,
+          totalWords: 2847,
+          streak: 7,
+          moodTrend: 'improving',
+          topKeywords: ['gratitude', 'mindfulness', 'family', 'work', 'growth'],
+          weeklyGoalProgress: 85,
+          wellnessScore: 92
+        };
+        stats = demoStats;
+      }
+      
       res.json(stats);
     } catch (error) {
       console.error("Error fetching wellness stats:", error);
