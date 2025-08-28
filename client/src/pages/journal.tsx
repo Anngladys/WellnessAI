@@ -192,7 +192,18 @@ export default function Journal() {
                 <Button variant="ghost" className="text-primary font-medium bg-primary/10" data-testid="nav-journal">
                   {t('journal', language)}
                 </Button>
-                <Button variant="ghost" data-testid="nav-insights">{t('insights', language)}</Button>
+                <Button 
+                  variant="ghost" 
+                  onClick={() => {
+                    toast({
+                      title: "AI Insights Coming Soon",
+                      description: "🔍 Advanced analytics and personalized wellness insights will be available soon!",
+                    });
+                  }}
+                  data-testid="nav-insights"
+                >
+                  {t('insights', language)}
+                </Button>
                 {user?.role === 'hr_manager' && (
                   <Button variant="ghost" onClick={() => window.location.href = "/corporate"} data-testid="nav-corporate">
                     {t('corporate', language)}
@@ -243,13 +254,13 @@ export default function Journal() {
               <CardHeader>
                 <CardTitle className="flex items-center text-lg">
                   <BookOpen className="mr-2 h-5 w-5" />
-                  My Journal Entries
+                  {t('myJournalEntries', language)}
                 </CardTitle>
                 <div className="flex items-center space-x-2 mt-4">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
-                      placeholder="Search entries..."
+                      placeholder={t('searchEntries', language)}
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="pl-10"
@@ -257,13 +268,19 @@ export default function Journal() {
                     />
                   </div>
                   <Button
-                    onClick={handleNewEntry}
+                    onClick={() => {
+                      handleNewEntry();
+                      toast({
+                        title: "New Entry Started",
+                        description: "✨ Ready to write! Share your thoughts and feelings.",
+                      });
+                    }}
                     size="sm"
                     className="bg-primary hover:bg-primary/90"
                     data-testid="button-new-entry"
                   >
                     <Edit className="h-4 w-4 mr-1" />
-                    New
+                    {t('newEntry', language)}
                   </Button>
                 </div>
               </CardHeader>

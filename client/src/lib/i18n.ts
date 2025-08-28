@@ -22,6 +22,9 @@ export const translations = {
     explore: "Explore",
     
     // Journal
+    myJournalEntries: "My Journal Entries",
+    searchEntries: "Search entries...",
+    newEntry: "New",
     howFeeling: "How are you feeling right now?",
     writeThoughts: "Write Your Thoughts",
     saveEntry: "Save Entry",
@@ -96,6 +99,9 @@ export const translations = {
     explore: "Chunguza",
     
     // Journal
+    myJournalEntries: "Maingizo Yangu ya Jarida",
+    searchEntries: "Tafuta maingizo...",
+    newEntry: "Mpya",
     howFeeling: "Unahisije kwa sasa?",
     writeThoughts: "Andika Mawazo Yako",
     saveEntry: "Hifadhi Ingizo",
@@ -152,6 +158,9 @@ export const translations = {
     explore: "Explorer",
     
     // Journal
+    myJournalEntries: "Mes entrées de journal",
+    searchEntries: "Rechercher des entrées...",
+    newEntry: "Nouveau",
     howFeeling: "Comment vous sentez-vous en ce moment?",
     writeThoughts: "Écrivez vos pensées",
     saveEntry: "Sauvegarder l'entrée",
