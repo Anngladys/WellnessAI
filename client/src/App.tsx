@@ -10,6 +10,7 @@ import Landing from "@/pages/landing";
 import DemoLogin from "@/pages/demo-login";
 import Dashboard from "@/pages/dashboard";
 import Journal from "@/pages/journal";
+import Insights from "@/pages/insights";
 import CorporateDashboard from "@/pages/corporate-dashboard";
 import HelpMeNow from "@/pages/help-me-now";
 import SettingsPage from "@/pages/settings";
@@ -38,6 +39,14 @@ function Router() {
               <ResponsiveNavigation />
               <main>
                 <Journal />
+              </main>
+            </div>
+          </Route>
+          <Route path="/insights">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <Insights />
               </main>
             </div>
           </Route>

@@ -3,7 +3,7 @@ import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { AccessibilityToggle } from '@/components/AccessibilityControls';
-import { Menu, BookOpen, BarChart3, Building, Heart, Settings } from 'lucide-react';
+import { Menu, BookOpen, BarChart3, Building, Heart, Settings, Lightbulb } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 interface NavItem {
@@ -15,6 +15,7 @@ interface NavItem {
 const navItems: NavItem[] = [
   { href: '/', label: 'Dashboard', icon: <BarChart3 className="h-4 w-4" /> },
   { href: '/journal', label: 'Journal', icon: <BookOpen className="h-4 w-4" /> },
+  { href: '/insights', label: 'Insights', icon: <Lightbulb className="h-4 w-4" /> },
   { href: '/corporate', label: 'Corporate', icon: <Building className="h-4 w-4" /> },
   { href: '/help', label: 'Help Me Now', icon: <Heart className="h-4 w-4" /> },
   { href: '/settings', label: 'Settings', icon: <Settings className="h-4 w-4" /> },
