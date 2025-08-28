@@ -74,7 +74,7 @@ export function ResponsiveNavigation() {
       <div className="container flex h-16 items-center justify-between px-4">
         <div className="flex items-center space-x-4">
           <Link href="/">
-            <div className="flex items-center space-x-2" data-testid="link-logo">
+            <div className="flex items-center space-x-2 cursor-pointer hover:opacity-80 transition-opacity" data-testid="link-logo">
               <Heart className="h-6 w-6 text-primary" />
               <span className="hidden sm:inline-block font-bold text-lg">WellnessAI</span>
               <span className="sm:hidden font-bold text-lg">WAI</span>
