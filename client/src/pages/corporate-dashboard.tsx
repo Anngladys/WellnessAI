@@ -78,7 +78,7 @@ export default function CorporateDashboard() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="container mx-auto py-6 px-4 max-w-7xl">
       {/* Header */}
       <div className="bg-muted/30 rounded-xl p-6 mb-8">
         <div className="flex items-center justify-between mb-6">
