@@ -16,6 +16,7 @@ import Insights from "@/pages/insights";
 import CorporateDashboard from "@/pages/corporate-dashboard";
 import HelpMeNow from "@/pages/help-me-now";
 import SettingsPage from "@/pages/settings";
+import ProfilePage from "@/pages/profile";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -73,6 +74,14 @@ function Router() {
               <ResponsiveNavigation />
               <main>
                 <SettingsPage />
+              </main>
+            </div>
+          </Route>
+          <Route path="/profile">
+            <div className="min-h-screen bg-background">
+              <ResponsiveNavigation />
+              <main>
+                <ProfilePage />
               </main>
             </div>
           </Route>
