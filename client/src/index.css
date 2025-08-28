@@ -2,6 +2,67 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  /* High Contrast Theme Variables */
+  .high-contrast {
+    --background: hsl(0 0% 0%);
+    --foreground: hsl(0 0% 100%);
+    --card: hsl(0 0% 5%);
+    --card-foreground: hsl(0 0% 100%);
+    --popover: hsl(0 0% 0%);
+    --popover-foreground: hsl(0 0% 100%);
+    --primary: hsl(60 100% 50%);
+    --primary-foreground: hsl(0 0% 0%);
+    --secondary: hsl(0 0% 20%);
+    --secondary-foreground: hsl(0 0% 100%);
+    --muted: hsl(0 0% 15%);
+    --muted-foreground: hsl(0 0% 85%);
+    --accent: hsl(60 100% 50%);
+    --accent-foreground: hsl(0 0% 0%);
+    --destructive: hsl(0 100% 50%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(0 0% 100%);
+    --input: hsl(0 0% 10%);
+    --ring: hsl(60 100% 50%);
+    --chart-1: hsl(60 100% 50%);
+    --chart-2: hsl(120 100% 50%);
+    --chart-3: hsl(0 100% 50%);
+    --chart-4: hsl(240 100% 50%);
+    --chart-5: hsl(300 100% 50%);
+    --sidebar: hsl(0 0% 5%);
+    --sidebar-foreground: hsl(0 0% 100%);
+    --sidebar-primary: hsl(60 100% 50%);
+    --sidebar-primary-foreground: hsl(0 0% 0%);
+    --sidebar-accent: hsl(0 0% 15%);
+    --sidebar-accent-foreground: hsl(60 100% 50%);
+    --sidebar-border: hsl(0 0% 100%);
+    --sidebar-ring: hsl(60 100% 50%);
+  }
+
+  /* Font Size Classes */
+  .font-small { font-size: 14px; }
+  .font-medium { font-size: 16px; }
+  .font-large { font-size: 18px; }  
+  .font-extra-large { font-size: 20px; }
+
+  /* Responsive font scaling for headings */
+  .font-small h1 { @apply text-2xl; }
+  .font-small h2 { @apply text-xl; }
+  .font-small h3 { @apply text-lg; }
+  
+  .font-medium h1 { @apply text-3xl; }
+  .font-medium h2 { @apply text-2xl; }
+  .font-medium h3 { @apply text-xl; }
+  
+  .font-large h1 { @apply text-4xl; }
+  .font-large h2 { @apply text-3xl; }
+  .font-large h3 { @apply text-2xl; }
+  
+  .font-extra-large h1 { @apply text-5xl; }
+  .font-extra-large h2 { @apply text-4xl; }
+  .font-extra-large h3 { @apply text-3xl; }
+}
+
 :root {
   --background: hsl(0 0% 100%);
   --foreground: hsl(240 10% 3.9%);
@@ -106,6 +167,7 @@
   body {
     @apply font-sans antialiased bg-background text-foreground;
     font-family: var(--font-sans);
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
